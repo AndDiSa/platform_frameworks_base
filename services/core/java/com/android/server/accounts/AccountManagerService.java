@@ -5116,6 +5116,7 @@ public class AccountManagerService
     public void onShellCommand(FileDescriptor in, FileDescriptor out,
             FileDescriptor err, String[] args, ShellCallback callback,
             ResultReceiver resultReceiver) {
+        Binder.enforceShellCommandUid(resultReceiver);
         new AccountManagerServiceShellCommand(this).exec(this, in, out, err, args,
                 callback, resultReceiver);
     }
